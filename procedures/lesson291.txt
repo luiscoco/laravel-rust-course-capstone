@@ -1,0 +1,2 @@
+SERVER_SHUTDOWN_TIMEOUT=20
+# Configure the process manager to allow at least 25 seconds.

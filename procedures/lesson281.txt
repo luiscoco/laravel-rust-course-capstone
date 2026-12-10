@@ -1,0 +1,4 @@
+APP_ENV=production
+APP_DEBUG=false
+SERVER_HOST=0.0.0.0
+SERVER_PORT=8000

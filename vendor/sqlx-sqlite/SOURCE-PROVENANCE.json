@@ -1,0 +1,7 @@
+{
+  "crate": "sqlx-sqlite",
+  "version": "0.9.1",
+  "original_parse_sha256": "d94008fcdd7e03e2df1c6c0d788cc55cde42e772a83efb6e5f4839249154e156",
+  "patched_parse_sha256": "6c928a7f5bc2f80068cf298f8badd83fb60d3a21858fe641ce37a00c6ebb8a57",
+  "modified_file": "src/options/parse.rs"
+}

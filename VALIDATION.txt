@@ -1,0 +1,118 @@
+Validation recorded 2026-12-08.
+
+Ubuntu WSL, Rust 1.99.0, laravel-rust exactly 0.2.0:
+- cargo fmt --check: passed.
+- cargo check --all-targets --locked: passed.
+- cargo test --locked: 30 tests passed, zero failed, zero ignored.
+  18 unit tests, 1 API test, 7 capstone feature tests, 3 RAG feature tests,
+  1 welcome-page feature test. Doc tests passed with no examples to execute.
+
+The feature tests execute actual Laravel routing, middleware, validation,
+SQLite migrations and document writes. HTTP provider fakes exercise answer
+parsing, a two-round tool loop, unknown-tool rejection, embedding ingestion,
+version-filtered retrieval and the structured grounded-answer response.
+The original Linux run used no live provider call or external service.
+Live API credentials and model access remain the
+student's configuration. PostgreSQL/pgvector is an optional integration lab.
+
+The initial Windows GNU startup failure was resolved in the native follow-up
+below. Standalone Rust exercises in App 01 also ran natively on Windows.
+
+Reproduce: bash scripts/validate-linux.sh
+Detailed captured output: validation-linux.log
+
+Additional real HTTP smoke: 7 checks passed against the running localhost
+server on port 8034 after actual migrations. Covered the HTML page, health,
+catalog record 300, offline budget, missing bearer access, invalid input and
+the empty-evidence RAG response. No provider requests were made.
+Output: validation-http-smoke.log; client: scripts/http-smoke.py
+
+Follow-up recorded 2026-12-08; compact evidence: RUNTIME-VALIDATION.json.
+- Native Windows GNU: 30 tests passed, zero failed or ignored; binary build passed.
+- Matching LLVM MinGW MSVCRT Clang/LLD and process-local runtime flags resolved
+  the initial startup crash. Windows MSVC was not tested.
+- Explicit vendored sqlx-sqlite 0.9.1 corrects Windows filename URL encoding.
+  Five SQLite URL tests passed, including drive, UNC and named-memory paths.
+  Patch provenance and licenses: vendor/sqlx-sqlite/PATCH-NOTES.txt.
+- The final supplied Dockerfile built a locked release image successfully.
+- That image passed repeated production migrations, seven HTTP checks, wrong
+  bearer rejection, refusal of the demo production token, database integrity,
+  persistence across restart, the exact lesson297 backup procedure and restore
+  into a separate running container, plus 32 concurrent health probes.
+- No private .env or application secrets were baked into the image.
+- The repeat smoke allowed 60 seconds per request during concurrent native
+  compilation after an earlier 10-second homepage timeout.
+- Owned containers/network and disposable databases were removed.
+No live provider call or cloud deployment was performed in this follow-up.
+
+Live OpenAI follow-up recorded 2026-12-09:
+- Shared private configuration verified with gpt-4.1-mini and
+  text-embedding-3-small; the actual embedding dimension was 1536.
+- All 29 live lesson checks passed, including streaming, strict JSON,
+  stored-response continuation, bounded tools and the SSE answer endpoint.
+- A real embedding was persisted, retrieved, and used in a grounded answer
+  containing the test document's checkpoint code and valid evidence citations.
+  The mismatched-version request correctly returned no evidence.
+- The database queue worker completed a real AI job and persisted workflow
+  without failed jobs; the workflow status was completed.
+- Lesson 240's advertised endpoint was corrected to POST /api/answers with
+  a JSON text body. All 30 automated tests, formatting and the binary build passed.
+- Owned app/worker processes stopped and the disposable database was removed.
+- The private key remains only in .env. Reports and archives contain no key.
+Compact results: live_openai_validation in RUNTIME-VALIDATION.json.
+
+Lesson 245 follow-up recorded 2026-12-09:
+- Seven checks passed against PostgreSQL 17/pgvector 0.8.2 in a disposable
+  loopback container, using the native application and actual schema endpoint.
+- Migrations/repeat migration, bearer rejection, extension/vector(1536)/cosine
+  HNSW index creation, known-vector ranking and wrong-dimension rejection passed.
+- Empty-evidence RAG worked against PostgreSQL without a provider call.
+- Vector records survived database restart; the application restarted normally.
+- Test vectors were synthetic; this validates the separate vector-schema lab.
+- Owned app processes, container, anonymous volume and network were removed.
+Compact results: pgvector_validation in RUNTIME-VALIDATION.json.
+
+Local production follow-up recorded 2026-12-09:
+- The service-enabled native profile passed all 30 tests, all-target checking,
+  formatting and its binary build. Clippy passed with the existing lesson244
+  needless-lifetimes warning. Existing locked dependency versions were retained.
+- The documented verifier command built the locked production-services image
+  and passed eleven checks: repeat migrations, two-replica Redis sessions and
+  real queued cache work, database pool budgets, graceful drain, shutdown 503,
+  native connection cap, proxy idle/header deadlines, twenty latency samples,
+  signed Reverb publish/WebSocket delivery and a real isolated Git rollback.
+- The candidate title was observable before rollback; the known-good title,
+  migration rows and shared cache were preserved after rebuilding the baseline.
+- Pinned Laravel Rust 0.2.0 does not read SERVER_IDLE_TIMEOUT. Lessons 291/294
+  and their images were corrected; the supplied Nginx profile enforces idle
+  and incomplete-header timeouts. Its two-second test boundaries passed.
+- No external provider calls were made. All owned temporary resources were
+  removed. This is local production configuration, not a hosted deployment.
+Reproduce: python -m pip install -r scripts/requirements-production.txt
+           python scripts/verify-production.py
+Compact evidence: local_production_validation in RUNTIME-VALIDATION.json.
+
+Observability follow-up recorded 2026-12-10:
+- Added the optional observability Cargo feature and pinned Rust 1.99.0.
+- The combined production-services/observability profile passed 31 tests,
+  formatting, Clippy (the existing lesson244 warning) and its native build.
+  All existing locked package versions were retained; ten optional packages
+  were added for trace export.
+- A real local Collector passed six export/authentication/correlation checks
+  for App 03 lesson 212 and App 04 lesson 271, with zero paid model calls.
+  Lesson 271's runtime export used its missing-key failure path. Its successful
+  catalog tool loop passed in the application test with HTTP provider fakes.
+- Hosted trace delivery subsequently passed against Grafana Cloud: two accepted
+  authenticated batches (4,782 bytes), zero rejected spans, and all three exact
+  trace IDs visible in Tempo. Lesson 212's HTTP/domain/cache/database spans,
+  lesson 271's deliberately failed HTTP/answer spans, and the successful catalog
+  request were verified. No paid model calls were made; owned native apps, relay
+  and temporary databases were removed. Normal trace export remains disabled.
+  See RUNTIME-VALIDATION.json, hosted_tracing_validation.
+- cloud-plan.json is prepared for review, with provider runtime paths, health
+  checks, migrations and a Redis worker. No hosted resources or deployment
+  were created. Private Cloud secrets and local logs stay outside build contexts.
+Reproduce after building both apps with observability:
+  python scripts/verify-traces.py --binary <capstone-binary> --services-binary <app03-binary>
+Evidence: observability_validation and cloud_deployment_preparation in
+RUNTIME-VALIDATION.json. Account steps: ../03-services-automation/PENDING-CREDENTIALS.txt.

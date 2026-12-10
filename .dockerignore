@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+target
+node_modules
+.git
+.reference
+storage
+validation-*.log
+validation-logs
+__pycache__

@@ -1,0 +1,2 @@
+SERVER_MAX_CONNECTIONS=1024
+# Enforce idle timeouts in the reverse proxy for Laravel Rust 0.2.0.

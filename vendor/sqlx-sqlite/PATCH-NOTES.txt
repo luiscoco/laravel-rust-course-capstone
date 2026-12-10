@@ -1,0 +1,10 @@
+SQLX-SQLITE 0.9.1: WINDOWS URL COMPATIBILITY PATCH
+
+Source: published sqlx-sqlite 0.9.1; MIT OR Apache-2.0 licenses retained.
+Upstream: https://github.com/transact-rs/sqlx/blob/main/sqlx-sqlite/src/options/parse.rs
+Change: percent-encode colon and backslash in the filename before URL parsing.
+This prevents Windows drive letters from being interpreted as a host/port
+and preserves path and named-memory database round trips. A regression test
+covers drive-letter paths, UNC paths, reserved characters and named memory.
+All other dependency source remains unchanged. This is a local compatibility
+patch, not a claim that the published crate contains the fix.

@@ -1,0 +1,722 @@
+[
+  {
+    "lesson": 221,
+    "title": "An AI provider is an external service",
+    "source": "src/ai/lesson221.rs",
+    "command": "POST /api/live-lessons/221/runs",
+    "expected": "Inspect the provider response and its status; wording may vary",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/text"
+  },
+  {
+    "lesson": 222,
+    "title": "Keep provider credentials in configuration",
+    "source": "src/ai/lesson222.rs",
+    "command": "POST /api/live-lessons/222/runs",
+    "expected": "Only the configuration status is returned, never the secret",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 223,
+    "title": "Send a Responses API request",
+    "source": "src/ai/lesson223.rs",
+    "command": "POST /api/live-lessons/223/runs",
+    "expected": "A successful response is decoded as JSON",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/text"
+  },
+  {
+    "lesson": 224,
+    "title": "Choose the model through configuration",
+    "source": "src/ai/lesson224.rs",
+    "command": "POST /api/live-lessons/224/runs",
+    "expected": "The selected Responses-compatible model handles the request",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/models"
+  },
+  {
+    "lesson": 225,
+    "title": "Extract assistant text from output items",
+    "source": "src/ai/lesson225.rs",
+    "command": "POST /api/live-lessons/225/runs",
+    "expected": "The helper reads output_text parts from message items",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/text"
+  },
+  {
+    "lesson": 226,
+    "title": "Separate instructions from the user question",
+    "source": "src/ai/lesson226.rs",
+    "command": "POST /api/live-lessons/226/runs",
+    "expected": "Inspect whether the answer follows the requested teaching style",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+  },
+  {
+    "lesson": 227,
+    "title": "Request a strict JSON schema",
+    "source": "src/ai/lesson227.rs",
+    "command": "POST /api/live-lessons/227/runs",
+    "expected": "Validate the summary field; handle refusal or incomplete output separately",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/structured-outputs"
+  },
+  {
+    "lesson": 228,
+    "title": "Handle provider HTTP errors",
+    "source": "src/ai/lesson228.rs",
+    "command": "POST /api/live-lessons/228/runs",
+    "expected": "An unsuccessful HTTP status propagates through the helper",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/error-codes"
+  },
+  {
+    "lesson": 229,
+    "title": "Set a deadline on model requests",
+    "source": "src/ai/lesson229.rs",
+    "command": "POST /api/live-lessons/229/runs",
+    "expected": "The client returns a timeout error if the deadline expires",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 230,
+    "title": "Bound retries and total request time",
+    "source": "src/ai/lesson230.rs",
+    "command": "POST /api/live-lessons/230/runs",
+    "expected": "GET retries stay within the configured total timeout",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/rate-limits"
+  },
+  {
+    "lesson": 231,
+    "title": "Limit generated output",
+    "source": "src/ai/lesson231.rs",
+    "command": "POST /api/live-lessons/231/runs",
+    "expected": "The output budget is bounded; a short budget can produce incomplete output",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/text"
+  },
+  {
+    "lesson": 232,
+    "title": "Record token usage without logging secrets",
+    "source": "src/ai/lesson232.rs",
+    "command": "POST /api/live-lessons/232/runs",
+    "expected": "Inspect actual usage values; token counts vary by model and input",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 233,
+    "title": "Read streamed provider events",
+    "source": "src/ai/lesson233.rs",
+    "command": "POST /api/live-lessons/233/runs",
+    "expected": "SSE framing yields complete event payloads, not arbitrary byte chunks",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/streaming-responses"
+  },
+  {
+    "lesson": 234,
+    "title": "Keep conversation history explicit",
+    "source": "src/ai/lesson234.rs",
+    "command": "POST /api/live-lessons/234/runs",
+    "expected": "The answer should use the provided conversation context",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/conversation-state"
+  },
+  {
+    "lesson": 235,
+    "title": "Continue a stored response deliberately",
+    "source": "src/ai/lesson235.rs",
+    "command": "POST /api/live-lessons/235/runs",
+    "expected": "The second request references the first response ID",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/conversation-state"
+  },
+  {
+    "lesson": 236,
+    "title": "Define an AI provider contract",
+    "source": "src/ai/lesson236.rs",
+    "command": "GET /api/labs/236",
+    "expected": "Domain code can depend on Tutor rather than an HTTP endpoint",
+    "setup": "No provider key: uses the DemoTutor implementation.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 237,
+    "title": "Test with a deterministic fake provider",
+    "source": "src/ai/lesson237.rs",
+    "command": "GET /api/labs/237",
+    "expected": "cargo test fake_tutor makes no external API request",
+    "setup": "No provider key: uses the DemoTutor implementation.",
+    "reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+  },
+  {
+    "lesson": 238,
+    "title": "Classify text into allowed categories",
+    "source": "src/ai/lesson238.rs",
+    "command": "POST /api/live-lessons/238/runs",
+    "expected": "Only an allowed category is accepted; prompt compliance is not assumed",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/structured-outputs"
+  },
+  {
+    "lesson": 239,
+    "title": "Summarize text with a clear task boundary",
+    "source": "src/ai/lesson239.rs",
+    "command": "POST /api/live-lessons/239/runs",
+    "expected": "Inspect factual consistency with the supplied lesson text",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+  },
+  {
+    "lesson": 240,
+    "title": "Validate an AI endpoint input",
+    "source": "src/ai/lesson240.rs",
+    "command": "POST /api/answers",
+    "expected": "Invalid input returns validation errors before a provider call",
+    "setup": "Set the private provider configuration and course bearer token; send JSON {\"text\":\"Explain an HTTP route in one sentence.\"}. Invalid text is rejected before a provider call.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 241,
+    "title": "Generate a text embedding",
+    "source": "src/ai/lesson241.rs",
+    "command": "POST /api/live-lessons/241/runs",
+    "expected": "Inspect the actual vector length; keep one model and dimension per index",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/embeddings"
+  },
+  {
+    "lesson": 242,
+    "title": "Compare vectors with cosine similarity",
+    "source": "src/ai/lesson242.rs",
+    "command": "GET /api/labs/242",
+    "expected": "Matching direction: 1 | orthogonal: 0 | zero norm: rejected",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/embeddings"
+  },
+  {
+    "lesson": 243,
+    "title": "Chunk text without breaking UTF-8",
+    "source": "src/ai/lesson243.rs",
+    "command": "GET /api/labs/243",
+    "expected": "Every chunk is valid UTF-8; character count is not token count",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 244,
+    "title": "Filter retrieval by tenant first",
+    "source": "src/ai/lesson244.rs",
+    "command": "GET /api/labs/244",
+    "expected": "Only documents belonging to the authorized tenant are candidates",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 245,
+    "title": "Store embeddings in a vector column",
+    "source": "src/ai/lesson245.rs",
+    "command": "POST /api/vector-schema",
+    "expected": "The vector column requires exactly 1536 dimensions",
+    "setup": "Optional PostgreSQL + pgvector, with the configured course bearer token. Run once on a disposable empty schema.",
+    "reference": "https://developers.openai.com/api/docs/guides/embeddings"
+  },
+  {
+    "lesson": 246,
+    "title": "Rank candidates and take the best matches",
+    "source": "src/ai/lesson246.rs",
+    "command": "GET /api/labs/246",
+    "expected": "Candidates are sorted from highest score and limited to k",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 247,
+    "title": "Build a grounded RAG request",
+    "source": "src/ai/lesson247.rs",
+    "command": "POST /api/live-lessons/247/runs",
+    "expected": "Check the answer against doc-1; prompt instructions are not an authorization boundary",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 248,
+    "title": "Validate returned citation IDs",
+    "source": "src/ai/lesson248.rs",
+    "command": "GET /api/labs/248",
+    "expected": "An unknown source ID fails the server-side citation check",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 249,
+    "title": "Keep retrieval indexes versioned",
+    "source": "src/ai/lesson249.rs",
+    "command": "GET /api/labs/249",
+    "expected": "Only the requested framework version remains in the candidate set",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/retrieval"
+  },
+  {
+    "lesson": 250,
+    "title": "Evaluate retrieval with known relevant IDs",
+    "source": "src/ai/lesson250.rs",
+    "command": "GET /api/labs/250",
+    "expected": "The labeled example has recall 0.5",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+  },
+  {
+    "lesson": 251,
+    "title": "Describe a callable tool with JSON schema",
+    "source": "src/ai/lesson251.rs",
+    "command": "GET /api/labs/251",
+    "expected": "The tool accepts one integer lesson ID and no extra properties",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 252,
+    "title": "Parse tool arguments into a Rust type",
+    "source": "src/ai/lesson252.rs",
+    "command": "GET /api/labs/252",
+    "expected": "Only a valid in-range ID reaches the tool implementation",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 253,
+    "title": "Dispatch only allowlisted tool names",
+    "source": "src/ai/lesson253.rs",
+    "command": "GET /api/labs/253",
+    "expected": "Unknown tools are rejected before execution",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 254,
+    "title": "Implement a real read-only lookup tool",
+    "source": "src/ai/lesson254.rs",
+    "command": "GET /api/labs/254",
+    "expected": "Lesson 1 resolves to the actual approved lesson title",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 255,
+    "title": "Require authorization before a write tool",
+    "source": "src/ai/lesson255.rs",
+    "command": "GET /api/labs/255",
+    "expected": "Approval alone does not grant access to another user’s resource",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 256,
+    "title": "Run a bounded tool-using agent",
+    "source": "src/ai/lesson256.rs",
+    "command": "POST /api/live-lessons/256/runs",
+    "expected": "The companion agent allows at most five model rounds and three tool calls per round",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 257,
+    "title": "Enforce a server-owned step budget",
+    "source": "src/ai/lesson257.rs",
+    "command": "GET /api/labs/257",
+    "expected": "A one-step budget allows one action and rejects the second",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 258,
+    "title": "Turn tool failures into controlled results",
+    "source": "src/ai/lesson258.rs",
+    "command": "GET /api/labs/258",
+    "expected": "The caller receives a controlled invalid_tool_request result",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 259,
+    "title": "Keep agent memory inside its tenant",
+    "source": "src/ai/lesson259.rs",
+    "command": "GET /api/labs/259",
+    "expected": "Only tenant 1’s document enters its retrieval candidates",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 260,
+    "title": "Serve an agent result over SSE",
+    "source": "src/ai/lesson260.rs",
+    "command": "GET /api/agent-events",
+    "expected": "The client receives the final answer as an SSE update",
+    "setup": "Bearer token and live provider configuration. Use an SSE-capable client.",
+    "reference": "https://developers.openai.com/api/docs/guides/streaming-responses"
+  },
+  {
+    "lesson": 261,
+    "title": "Treat retrieved text as untrusted data",
+    "source": "src/ai/lesson261.rs",
+    "command": "POST /api/live-lessons/261/runs",
+    "expected": "Server-side allowlists remain mandatory even with defensive instructions",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 262,
+    "title": "Represent human approval as application state",
+    "source": "src/ai/lesson262.rs",
+    "command": "GET /api/labs/262",
+    "expected": "A rejected decision is explicit state, not permission to continue",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 263,
+    "title": "Expire approval tokens deliberately",
+    "source": "src/ai/lesson263.rs",
+    "command": "GET /api/labs/263",
+    "expected": "An approval is invalid at or after its expiry timestamp",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 264,
+    "title": "Demonstrate an idempotency key",
+    "source": "src/ai/lesson264.rs",
+    "command": "GET /api/labs/264",
+    "expected": "The duplicate key returns false in this single-process demonstration",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 265,
+    "title": "Move slow agent work to a queue",
+    "source": "src/ai/lesson265.rs",
+    "command": "POST /api/live-lessons/265/runs",
+    "expected": "A queue worker executes the bounded agent task",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 266,
+    "title": "Checkpoint a model result in a workflow",
+    "source": "src/ai/lesson266.rs",
+    "command": "POST /api/live-lessons/266/runs",
+    "expected": "The answer step is checkpointed by the workflow engine",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 267,
+    "title": "Prepare a durable tool outbox",
+    "source": "src/ai/lesson267.rs",
+    "command": "GET /api/labs/267",
+    "expected": "A unique request_id supports durable deduplication",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 268,
+    "title": "Make cancellation visible to the run loop",
+    "source": "src/ai/lesson268.rs",
+    "command": "GET /api/labs/268",
+    "expected": "No new step should start after cancellation is observed",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 269,
+    "title": "Schedule an idempotent agent run",
+    "source": "src/ai/lesson269.rs",
+    "command": "GET /api/labs/269",
+    "expected": "A tenant and day identify one intended recurring run",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 270,
+    "title": "Route work between specialist agents",
+    "source": "src/ai/lesson270.rs",
+    "command": "POST /api/live-lessons/270/runs",
+    "expected": "Only a registered specialist configuration is selected",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/agents-sdk"
+  },
+  {
+    "lesson": 271,
+    "title": "Trace a run without recording its prompt",
+    "source": "src/ai/lesson271.rs",
+    "command": "POST /api/live-lessons/271/runs",
+    "expected": "The span records the operation without capturing question as a field",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 272,
+    "title": "Define an evaluation fixture",
+    "source": "src/ai/lesson272.rs",
+    "command": "GET /api/labs/272",
+    "expected": "The fixture states both the task and the expected tool arguments",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+  },
+  {
+    "lesson": 273,
+    "title": "Test tool execution deterministically",
+    "source": "src/ai/lesson273.rs",
+    "command": "GET /api/labs/273",
+    "expected": "The tool returns the expected record without a model call",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+  },
+  {
+    "lesson": 274,
+    "title": "Keep argument validation as a regression test",
+    "source": "src/ai/lesson274.rs",
+    "command": "GET /api/labs/274",
+    "expected": "A lesson ID outside 1–300 cannot reach the catalog lookup",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+  },
+  {
+    "lesson": 275,
+    "title": "Probe an unregistered capability",
+    "source": "src/ai/lesson275.rs",
+    "command": "GET /api/labs/275",
+    "expected": "No shell capability is registered or executed",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/safety-in-building-agents"
+  },
+  {
+    "lesson": 276,
+    "title": "Measure tail latency with actual samples",
+    "source": "src/ai/lesson276.rs",
+    "command": "GET /api/labs/276",
+    "expected": "The three-sample demonstration returns 90; collect enough real samples for decisions",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 277,
+    "title": "Enforce a memory retention boundary",
+    "source": "src/ai/lesson277.rs",
+    "command": "GET /api/labs/277",
+    "expected": "Expired local entries are removed at the boundary timestamp",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 278,
+    "title": "Gate an agent feature on the server",
+    "source": "src/ai/lesson278.rs",
+    "command": "GET /api/labs/278",
+    "expected": "Both authorization and the rollout decision must allow access",
+    "setup": "Start the app; use the browser lab or an HTTP client.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 279,
+    "title": "Degrade safely when a provider fails",
+    "source": "src/ai/lesson279.rs",
+    "command": "POST /api/live-lessons/279/runs",
+    "expected": "An error becomes an explicit unavailable response, not invented content",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/production-best-practices"
+  },
+  {
+    "lesson": 280,
+    "title": "Capstone: a bounded course tutor",
+    "source": "src/ai/lesson280.rs",
+    "command": "POST /api/live-lessons/280/runs",
+    "expected": "Review the actual answer, tool arguments and configured run limits",
+    "setup": "Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.",
+    "reference": "https://developers.openai.com/api/docs/guides/function-calling"
+  },
+  {
+    "lesson": 281,
+    "title": "Use an explicit production environment",
+    "source": "procedures/lesson281.txt",
+    "command": "Follow procedures/lesson281.txt and README.txt",
+    "expected": "Debug responses are disabled; the server binds its configured interface",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 282,
+    "title": "Build a reproducible release",
+    "source": "scripts/build-release.py",
+    "command": "python scripts/build-release.py",
+    "expected": "Inspect actual success from both builds",
+    "setup": "Build the standalone HTML/API release with Redis and Reverb enabled; no Node build is required.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 283,
+    "title": "Package the API app in a container",
+    "source": "procedures/lesson283.Dockerfile",
+    "command": "Follow procedures/lesson283.Dockerfile and README.txt",
+    "expected": "The container starts the compiled API server",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 284,
+    "title": "Prepare a Laravel Cloud deployment",
+    "source": "procedures/lesson284.sh",
+    "command": "Follow procedures/lesson284.sh and README.txt",
+    "expected": "Configure these as separate build, deploy and start phases",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 285,
+    "title": "Run migrations once per deployment",
+    "source": "procedures/lesson285.sh",
+    "command": "Follow procedures/lesson285.sh and README.txt",
+    "expected": "Inspect actual migration results before starting the new release",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/migrations"
+  },
+  {
+    "lesson": 286,
+    "title": "Generate a production encryption key",
+    "source": "procedures/lesson286.sh",
+    "command": "Follow procedures/lesson286.sh and README.txt",
+    "expected": "Store the newly generated key privately for its intended environment",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/encryption"
+  },
+  {
+    "lesson": 287,
+    "title": "Share state across application instances",
+    "source": "profiles/production.env.example",
+    "command": "python scripts/verify-production.py",
+    "expected": "All instances must use the same intended shared Redis service",
+    "setup": "Build production-services; use shared Redis for sessions, cache and queues across application replicas. The verifier uses disposable local services.",
+    "reference": "https://laravel.com/rust/docs/redis"
+  },
+  {
+    "lesson": 288,
+    "title": "Run web and queue processes separately",
+    "source": "procedures/lesson288.sh",
+    "command": "Follow procedures/lesson288.sh and README.txt",
+    "expected": "Run these as separate supervised processes",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/queues"
+  },
+  {
+    "lesson": 289,
+    "title": "Probe application health",
+    "source": "procedures/lesson289.sh",
+    "command": "Follow procedures/lesson289.sh and README.txt",
+    "expected": "The command succeeds only for a successful health response",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 290,
+    "title": "Run the real-time server process",
+    "source": "scripts/run-reverb.py",
+    "command": "python scripts/run-reverb.py",
+    "expected": "Inspect the Reverb bind address and connection logs",
+    "setup": "Run python scripts/build-release.py first and configure REVERB_APP_ID, REVERB_APP_KEY and REVERB_APP_SECRET privately; the service-enabled release provides reverb:start.",
+    "reference": "https://laravel.com/rust/docs/websockets"
+  },
+  {
+    "lesson": 291,
+    "title": "Give shutdown a bounded grace period",
+    "source": "profiles/production.env.example",
+    "command": "python scripts/verify-production.py",
+    "expected": "Set the process manager kill grace period above 20 seconds",
+    "setup": "Verify graceful drain and a controlled shutdown deadline. Configure the process manager to allow at least 25 seconds for a 20-second app deadline.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 292,
+    "title": "Budget database connections across workers",
+    "source": "procedures/lesson292.txt",
+    "command": "Follow procedures/lesson292.txt and README.txt",
+    "expected": "Count every web instance and worker pool in the database budget",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/database"
+  },
+  {
+    "lesson": 293,
+    "title": "Prevent N+1 queries with explicit loading",
+    "source": "../02-data-security-frontend/src/http/handlers/query_examples.rs",
+    "command": "App 02: GET /labs/114 and inspect its explicit eager-loading query.",
+    "expected": "The author relationship is explicitly loaded for all returned posts",
+    "setup": "Use App 02, its seeded database, and its Post/User models.",
+    "reference": "https://laravel.com/rust/docs/model-relationships"
+  },
+  {
+    "lesson": 294,
+    "title": "Limit server concurrency intentionally",
+    "source": "profiles/nginx-production.conf",
+    "command": "python scripts/verify-production.py",
+    "expected": "Measure latency, open connections and errors under these limits",
+    "setup": "Laravel Rust 0.2.0 supports SERVER_MAX_CONNECTIONS but not SERVER_IDLE_TIMEOUT. The supplied Nginx profile enforces client-header and keep-alive timeouts.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 295,
+    "title": "Measure a small local HTTP workload",
+    "source": "scripts/load-probe.py",
+    "command": "python scripts/load-probe.py --url http://127.0.0.1:8000",
+    "expected": "Print twenty real local status and latency samples",
+    "setup": "Start your own loopback server first. The script records twenty status/latency samples with four concurrent clients.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 296,
+    "title": "Plan a compatible application rollback",
+    "source": "scripts/verify-production.py",
+    "command": "python scripts/verify-production.py",
+    "expected": "Build the selected known-good commit before a reviewed rollout",
+    "setup": "The verifier creates an isolated Git baseline/candidate, builds both releases, and rehearses rollback against the same disposable database; it never switches the working application checkout.",
+    "reference": "https://laravel.com/rust/docs/deployment"
+  },
+  {
+    "lesson": 297,
+    "title": "Back up a SQLite course database consistently",
+    "source": "procedures/lesson297.py",
+    "command": "Follow procedures/lesson297.py and README.txt",
+    "expected": "Create a backup, then verify restoration into a disposable database",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/database"
+  },
+  {
+    "lesson": 298,
+    "title": "Run an end-to-end capstone smoke test",
+    "source": "procedures/lesson298.rs",
+    "command": "Follow procedures/lesson298.rs and README.txt",
+    "expected": "Check real capstone routes without a live model call",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/testing"
+  },
+  {
+    "lesson": 299,
+    "title": "Document the runnable lesson catalog",
+    "source": "procedures/lesson299.rs",
+    "command": "Follow procedures/lesson299.rs and README.txt",
+    "expected": "The manifest describes the implemented course scope",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/configuration"
+  },
+  {
+    "lesson": 300,
+    "title": "Demonstrate the finished course project",
+    "source": "procedures/lesson300.sh",
+    "command": "Follow procedures/lesson300.sh and README.txt",
+    "expected": "Review actual tests, then open the running application",
+    "setup": "Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.",
+    "reference": "https://laravel.com/rust/docs/development"
+  }
+]

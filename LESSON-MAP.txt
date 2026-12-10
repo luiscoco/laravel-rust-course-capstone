@@ -1,0 +1,479 @@
+221 An AI provider is an external service
+Source: src/ai/lesson221.rs
+Run: POST /api/live-lessons/221/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Inspect the provider response and its status; wording may vary
+
+222 Keep provider credentials in configuration
+Source: src/ai/lesson222.rs
+Run: POST /api/live-lessons/222/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Only the configuration status is returned, never the secret
+
+223 Send a Responses API request
+Source: src/ai/lesson223.rs
+Run: POST /api/live-lessons/223/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: A successful response is decoded as JSON
+
+224 Choose the model through configuration
+Source: src/ai/lesson224.rs
+Run: POST /api/live-lessons/224/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The selected Responses-compatible model handles the request
+
+225 Extract assistant text from output items
+Source: src/ai/lesson225.rs
+Run: POST /api/live-lessons/225/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The helper reads output_text parts from message items
+
+226 Separate instructions from the user question
+Source: src/ai/lesson226.rs
+Run: POST /api/live-lessons/226/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Inspect whether the answer follows the requested teaching style
+
+227 Request a strict JSON schema
+Source: src/ai/lesson227.rs
+Run: POST /api/live-lessons/227/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Validate the summary field; handle refusal or incomplete output separately
+
+228 Handle provider HTTP errors
+Source: src/ai/lesson228.rs
+Run: POST /api/live-lessons/228/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: An unsuccessful HTTP status propagates through the helper
+
+229 Set a deadline on model requests
+Source: src/ai/lesson229.rs
+Run: POST /api/live-lessons/229/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The client returns a timeout error if the deadline expires
+
+230 Bound retries and total request time
+Source: src/ai/lesson230.rs
+Run: POST /api/live-lessons/230/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: GET retries stay within the configured total timeout
+
+231 Limit generated output
+Source: src/ai/lesson231.rs
+Run: POST /api/live-lessons/231/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The output budget is bounded; a short budget can produce incomplete output
+
+232 Record token usage without logging secrets
+Source: src/ai/lesson232.rs
+Run: POST /api/live-lessons/232/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Inspect actual usage values; token counts vary by model and input
+
+233 Read streamed provider events
+Source: src/ai/lesson233.rs
+Run: POST /api/live-lessons/233/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: SSE framing yields complete event payloads, not arbitrary byte chunks
+
+234 Keep conversation history explicit
+Source: src/ai/lesson234.rs
+Run: POST /api/live-lessons/234/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The answer should use the provided conversation context
+
+235 Continue a stored response deliberately
+Source: src/ai/lesson235.rs
+Run: POST /api/live-lessons/235/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The second request references the first response ID
+
+236 Define an AI provider contract
+Source: src/ai/lesson236.rs
+Run: GET /api/labs/236
+Setup: No provider key: uses the DemoTutor implementation.
+Expected: Domain code can depend on Tutor rather than an HTTP endpoint
+
+237 Test with a deterministic fake provider
+Source: src/ai/lesson237.rs
+Run: GET /api/labs/237
+Setup: No provider key: uses the DemoTutor implementation.
+Expected: cargo test fake_tutor makes no external API request
+
+238 Classify text into allowed categories
+Source: src/ai/lesson238.rs
+Run: POST /api/live-lessons/238/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Only an allowed category is accepted; prompt compliance is not assumed
+
+239 Summarize text with a clear task boundary
+Source: src/ai/lesson239.rs
+Run: POST /api/live-lessons/239/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Inspect factual consistency with the supplied lesson text
+
+240 Validate an AI endpoint input
+Source: src/ai/lesson240.rs
+Run: POST /api/answers
+Setup: Set the private provider configuration and course bearer token; send JSON {"text":"Explain an HTTP route in one sentence."}. Invalid text is rejected before a provider call.
+Expected: Invalid input returns validation errors before a provider call
+
+241 Generate a text embedding
+Source: src/ai/lesson241.rs
+Run: POST /api/live-lessons/241/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Inspect the actual vector length; keep one model and dimension per index
+
+242 Compare vectors with cosine similarity
+Source: src/ai/lesson242.rs
+Run: GET /api/labs/242
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Matching direction: 1 | orthogonal: 0 | zero norm: rejected
+
+243 Chunk text without breaking UTF-8
+Source: src/ai/lesson243.rs
+Run: GET /api/labs/243
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Every chunk is valid UTF-8; character count is not token count
+
+244 Filter retrieval by tenant first
+Source: src/ai/lesson244.rs
+Run: GET /api/labs/244
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Only documents belonging to the authorized tenant are candidates
+
+245 Store embeddings in a vector column
+Source: src/ai/lesson245.rs
+Run: POST /api/vector-schema
+Setup: Optional PostgreSQL + pgvector, with the configured course bearer token. Run once on a disposable empty schema.
+Expected: The vector column requires exactly 1536 dimensions
+
+246 Rank candidates and take the best matches
+Source: src/ai/lesson246.rs
+Run: GET /api/labs/246
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Candidates are sorted from highest score and limited to k
+
+247 Build a grounded RAG request
+Source: src/ai/lesson247.rs
+Run: POST /api/live-lessons/247/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Check the answer against doc-1; prompt instructions are not an authorization boundary
+
+248 Validate returned citation IDs
+Source: src/ai/lesson248.rs
+Run: GET /api/labs/248
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: An unknown source ID fails the server-side citation check
+
+249 Keep retrieval indexes versioned
+Source: src/ai/lesson249.rs
+Run: GET /api/labs/249
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Only the requested framework version remains in the candidate set
+
+250 Evaluate retrieval with known relevant IDs
+Source: src/ai/lesson250.rs
+Run: GET /api/labs/250
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The labeled example has recall 0.5
+
+251 Describe a callable tool with JSON schema
+Source: src/ai/lesson251.rs
+Run: GET /api/labs/251
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The tool accepts one integer lesson ID and no extra properties
+
+252 Parse tool arguments into a Rust type
+Source: src/ai/lesson252.rs
+Run: GET /api/labs/252
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Only a valid in-range ID reaches the tool implementation
+
+253 Dispatch only allowlisted tool names
+Source: src/ai/lesson253.rs
+Run: GET /api/labs/253
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Unknown tools are rejected before execution
+
+254 Implement a real read-only lookup tool
+Source: src/ai/lesson254.rs
+Run: GET /api/labs/254
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Lesson 1 resolves to the actual approved lesson title
+
+255 Require authorization before a write tool
+Source: src/ai/lesson255.rs
+Run: GET /api/labs/255
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Approval alone does not grant access to another user’s resource
+
+256 Run a bounded tool-using agent
+Source: src/ai/lesson256.rs
+Run: POST /api/live-lessons/256/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The companion agent allows at most five model rounds and three tool calls per round
+
+257 Enforce a server-owned step budget
+Source: src/ai/lesson257.rs
+Run: GET /api/labs/257
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: A one-step budget allows one action and rejects the second
+
+258 Turn tool failures into controlled results
+Source: src/ai/lesson258.rs
+Run: GET /api/labs/258
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The caller receives a controlled invalid_tool_request result
+
+259 Keep agent memory inside its tenant
+Source: src/ai/lesson259.rs
+Run: GET /api/labs/259
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Only tenant 1’s document enters its retrieval candidates
+
+260 Serve an agent result over SSE
+Source: src/ai/lesson260.rs
+Run: GET /api/agent-events
+Setup: Bearer token and live provider configuration. Use an SSE-capable client.
+Expected: The client receives the final answer as an SSE update
+
+261 Treat retrieved text as untrusted data
+Source: src/ai/lesson261.rs
+Run: POST /api/live-lessons/261/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Server-side allowlists remain mandatory even with defensive instructions
+
+262 Represent human approval as application state
+Source: src/ai/lesson262.rs
+Run: GET /api/labs/262
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: A rejected decision is explicit state, not permission to continue
+
+263 Expire approval tokens deliberately
+Source: src/ai/lesson263.rs
+Run: GET /api/labs/263
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: An approval is invalid at or after its expiry timestamp
+
+264 Demonstrate an idempotency key
+Source: src/ai/lesson264.rs
+Run: GET /api/labs/264
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The duplicate key returns false in this single-process demonstration
+
+265 Move slow agent work to a queue
+Source: src/ai/lesson265.rs
+Run: POST /api/live-lessons/265/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: A queue worker executes the bounded agent task
+
+266 Checkpoint a model result in a workflow
+Source: src/ai/lesson266.rs
+Run: POST /api/live-lessons/266/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The answer step is checkpointed by the workflow engine
+
+267 Prepare a durable tool outbox
+Source: src/ai/lesson267.rs
+Run: GET /api/labs/267
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: A unique request_id supports durable deduplication
+
+268 Make cancellation visible to the run loop
+Source: src/ai/lesson268.rs
+Run: GET /api/labs/268
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: No new step should start after cancellation is observed
+
+269 Schedule an idempotent agent run
+Source: src/ai/lesson269.rs
+Run: GET /api/labs/269
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: A tenant and day identify one intended recurring run
+
+270 Route work between specialist agents
+Source: src/ai/lesson270.rs
+Run: POST /api/live-lessons/270/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Only a registered specialist configuration is selected
+
+271 Trace a run without recording its prompt
+Source: src/ai/lesson271.rs
+Run: POST /api/live-lessons/271/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: The span records the operation without capturing question as a field
+
+272 Define an evaluation fixture
+Source: src/ai/lesson272.rs
+Run: GET /api/labs/272
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The fixture states both the task and the expected tool arguments
+
+273 Test tool execution deterministically
+Source: src/ai/lesson273.rs
+Run: GET /api/labs/273
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The tool returns the expected record without a model call
+
+274 Keep argument validation as a regression test
+Source: src/ai/lesson274.rs
+Run: GET /api/labs/274
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: A lesson ID outside 1–300 cannot reach the catalog lookup
+
+275 Probe an unregistered capability
+Source: src/ai/lesson275.rs
+Run: GET /api/labs/275
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: No shell capability is registered or executed
+
+276 Measure tail latency with actual samples
+Source: src/ai/lesson276.rs
+Run: GET /api/labs/276
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: The three-sample demonstration returns 90; collect enough real samples for decisions
+
+277 Enforce a memory retention boundary
+Source: src/ai/lesson277.rs
+Run: GET /api/labs/277
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Expired local entries are removed at the boundary timestamp
+
+278 Gate an agent feature on the server
+Source: src/ai/lesson278.rs
+Run: GET /api/labs/278
+Setup: Start the app; use the browser lab or an HTTP client.
+Expected: Both authorization and the rollout decision must allow access
+
+279 Degrade safely when a provider fails
+Source: src/ai/lesson279.rs
+Run: POST /api/live-lessons/279/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: An error becomes an explicit unavailable response, not invented content
+
+280 Capstone: a bounded course tutor
+Source: src/ai/lesson280.rs
+Run: POST /api/live-lessons/280/runs
+Setup: Set OPENAI_API_KEY and an available OPENAI_MODEL privately; send the course bearer token. Live calls incur provider usage.
+Expected: Review the actual answer, tool arguments and configured run limits
+
+281 Use an explicit production environment
+Source: procedures/lesson281.txt
+Run: Follow procedures/lesson281.txt and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Debug responses are disabled; the server binds its configured interface
+
+282 Build a reproducible release
+Source: scripts/build-release.py
+Run: python scripts/build-release.py
+Setup: Build the standalone HTML/API release with Redis and Reverb enabled; no Node build is required.
+Expected: Inspect actual success from both builds
+
+283 Package the API app in a container
+Source: procedures/lesson283.Dockerfile
+Run: Follow procedures/lesson283.Dockerfile and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: The container starts the compiled API server
+
+284 Prepare a Laravel Cloud deployment
+Source: procedures/lesson284.sh
+Run: Follow procedures/lesson284.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Configure these as separate build, deploy and start phases
+
+285 Run migrations once per deployment
+Source: procedures/lesson285.sh
+Run: Follow procedures/lesson285.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Inspect actual migration results before starting the new release
+
+286 Generate a production encryption key
+Source: procedures/lesson286.sh
+Run: Follow procedures/lesson286.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Store the newly generated key privately for its intended environment
+
+287 Share state across application instances
+Source: profiles/production.env.example
+Run: python scripts/verify-production.py
+Setup: Build production-services; use shared Redis for sessions, cache and queues across application replicas. The verifier uses disposable local services.
+Expected: All instances must use the same intended shared Redis service
+
+288 Run web and queue processes separately
+Source: procedures/lesson288.sh
+Run: Follow procedures/lesson288.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Run these as separate supervised processes
+
+289 Probe application health
+Source: procedures/lesson289.sh
+Run: Follow procedures/lesson289.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: The command succeeds only for a successful health response
+
+290 Run the real-time server process
+Source: scripts/run-reverb.py
+Run: python scripts/run-reverb.py
+Setup: Run python scripts/build-release.py first and configure REVERB_APP_ID, REVERB_APP_KEY and REVERB_APP_SECRET privately; the service-enabled release provides reverb:start.
+Expected: Inspect the Reverb bind address and connection logs
+
+291 Give shutdown a bounded grace period
+Source: profiles/production.env.example
+Run: python scripts/verify-production.py
+Setup: Verify graceful drain and a controlled shutdown deadline. Configure the process manager to allow at least 25 seconds for a 20-second app deadline.
+Expected: Set the process manager kill grace period above 20 seconds
+
+292 Budget database connections across workers
+Source: procedures/lesson292.txt
+Run: Follow procedures/lesson292.txt and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Count every web instance and worker pool in the database budget
+
+293 Prevent N+1 queries with explicit loading
+Source: ../02-data-security-frontend/src/http/handlers/query_examples.rs
+Run: App 02: GET /labs/114 and inspect its explicit eager-loading query.
+Setup: Use App 02, its seeded database, and its Post/User models.
+Expected: The author relationship is explicitly loaded for all returned posts
+
+294 Limit server concurrency intentionally
+Source: profiles/nginx-production.conf
+Run: python scripts/verify-production.py
+Setup: Laravel Rust 0.2.0 supports SERVER_MAX_CONNECTIONS but not SERVER_IDLE_TIMEOUT. The supplied Nginx profile enforces client-header and keep-alive timeouts.
+Expected: Measure latency, open connections and errors under these limits
+
+295 Measure a small local HTTP workload
+Source: scripts/load-probe.py
+Run: python scripts/load-probe.py --url http://127.0.0.1:8000
+Setup: Start your own loopback server first. The script records twenty status/latency samples with four concurrent clients.
+Expected: Print twenty real local status and latency samples
+
+296 Plan a compatible application rollback
+Source: scripts/verify-production.py
+Run: python scripts/verify-production.py
+Setup: The verifier creates an isolated Git baseline/candidate, builds both releases, and rehearses rollback against the same disposable database; it never switches the working application checkout.
+Expected: Build the selected known-good commit before a reviewed rollout
+
+297 Back up a SQLite course database consistently
+Source: procedures/lesson297.py
+Run: Follow procedures/lesson297.py and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Create a backup, then verify restoration into a disposable database
+
+298 Run an end-to-end capstone smoke test
+Source: procedures/lesson298.rs
+Run: Follow procedures/lesson298.rs and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Check real capstone routes without a live model call
+
+299 Document the runnable lesson catalog
+Source: procedures/lesson299.rs
+Run: Follow procedures/lesson299.rs and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: The manifest describes the implemented course scope
+
+300 Demonstrate the finished course project
+Source: procedures/lesson300.sh
+Run: Follow procedures/lesson300.sh and README.txt
+Setup: Terminal exercise: inspect the procedure before applying it to your own local or deployment environment.
+Expected: Review actual tests, then open the running application

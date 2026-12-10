@@ -1,0 +1,82 @@
+LARAVEL CLOUD -- INITIAL COURSE TEST DEPLOYMENT
+Reviewed 2026-12-10. This is a preparation guide; no hosted rollout is claimed.
+
+Use the capstone as a standalone repository, with Cargo.toml, Cargo.lock,
+rust-toolchain.toml and vendor/sqlx-sqlite at its root. The current authoring
+repository has a local-project remote; do not push the whole workspace or its
+existing Git history to an unrelated repository. A sanitized standalone source
+snapshot can be prepared separately and scanned before publication.
+
+ACCOUNT AND REPOSITORY
+1) Open https://cloud.laravel.com/sign-up, or sign into an existing account.
+   Complete your own account authentication, terms and payment entry. Do not
+   send passwords, payment details or a broad personal access token in chat.
+2) Select the organization that will own the course test app. Review Starter's
+   actual price and trial conditions. The first 31 days currently waive the
+   subscription fee and include $5 usage credits, but higher usage can be billed
+   during the trial; payment details are required. Afterwards Starter is $5/month
+   with $5 monthly usage credits and additional usage beyond those credits.
+3) Create/select a dedicated private GitHub repository for this app. Suggested
+   name: laravel-rust-course-capstone. Publish only the sanitized app source.
+4) Connect that selected repository in Cloud and grant its Git provider app
+   access to this repository. Name the app course-ai-capstone and the initial
+   environment course-test. Select an available European region for EU users,
+   keeping the database and cache in that same region.
+
+SMALL INITIAL CONFIGURATION
+Use cloud-plan.json for the exact commands and public environment values.
+Review one Flex App replica, the smallest suitable Serverless Postgres and
+smallest Flex Laravel Valkey cache. Start the App sizing review at 512 MiB;
+inspect memory during the test before deciding whether it needs more capacity.
+Run one Redis queue worker as an App-cluster background process, not a second
+worker cluster. Leave previews, autoscaling, scheduler, object storage, managed
+queues and Reverb resources off for this first validation. This build selects
+production-services,observability; it does not enable the sqs feature required
+for a Cloud managed queue.
+
+Keep scale to zero enabled where supported. Verify in-flight queue behavior
+before relying on sleep/wake in production. Disable automatic cache upgrades.
+Set the organization spending threshold under Settings > Billing > Spending
+limit and enable Stop all compute. Alerts alone do not stop resources. Reserve
+room within the approved overall budget for the subscription, storage and small
+in-flight overages: storage continues billing when compute is stopped. Review
+the actual resource estimate before creating the environment.
+
+Build:
+  cargo build --release --locked --features production-services,observability --bin course-ai-capstone
+Deploy:
+  /var/www/bin/course-ai-capstone migrate --force
+Start:
+  /var/www/bin/course-ai-capstone
+One App-cluster background process:
+  /var/www/bin/course-ai-capstone queue:work --sleep=1 --max-time=3600
+Startup and readiness health route:
+  /up
+No npm build is required for this app's standalone HTML.
+
+PRIVATE SETTINGS
+Cloud supplies APP_ENV, APP_DEBUG, APP_URL, APP_KEY, PORT and the URLs of attached
+resources. Preserve its generated APP_KEY. Do not upload a development .env.
+The private .env.cloud draft holds the generated COURSE_API_TOKEN and existing
+model settings. It is not part of the source snapshot, Git or release archives.
+The Grafana connection can also be imported privately when needed; leave
+OTEL_SDK_DISABLED=true initially. Keep mail and SMS on log transports.
+
+FIRST HOSTED VERIFICATION
+After reviewing and deploying the configuration, check startup and /up, schema
+migration status and the protected API behavior. The existing HTTP smoke harness
+uses synthetic inputs and makes no live model calls:
+  COURSE_SMOKE_URL=<your exact owned HTTPS app URL>
+  COURSE_SMOKE_TOKEN=<private COURSE_API_TOKEN>
+  python scripts/http-smoke.py
+Set those values in your process environment, not command arguments or source.
+Then verify the real Redis checkpoint worker, restart persistence and replica
+session/cache behavior appropriate to the selected single-environment profile.
+Record the actual URL and result before marking hosted lessons complete.
+
+Sources:
+https://laravel.com/cloud/docs/deploy-guides/laravel-rust
+https://laravel.com/cloud/docs/workers
+https://laravel.com/cloud/docs/pricing
+https://laravel.com/cloud/docs/free-trial
+https://laravel.com/cloud/docs/spending-limits

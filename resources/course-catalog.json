@@ -1,0 +1,1502 @@
+[
+  {
+    "id": 1,
+    "title": "Meet your Rust toolchain",
+    "module": 1
+  },
+  {
+    "id": 2,
+    "title": "Create your first Laravel Rust app",
+    "module": 1
+  },
+  {
+    "id": 3,
+    "title": "Your first route: request to response",
+    "module": 1
+  },
+  {
+    "id": 4,
+    "title": "Turn URL text into typed Rust data",
+    "module": 1
+  },
+  {
+    "id": 5,
+    "title": "Your first verified AI coding task",
+    "module": 1
+  },
+  {
+    "id": 6,
+    "title": "Variables and explicit types",
+    "module": 1
+  },
+  {
+    "id": 7,
+    "title": "Mutability and progress counters",
+    "module": 1
+  },
+  {
+    "id": 8,
+    "title": "Owned strings and moves",
+    "module": 1
+  },
+  {
+    "id": 9,
+    "title": "Borrow text without taking ownership",
+    "module": 1
+  },
+  {
+    "id": 10,
+    "title": "Functions and return expressions",
+    "module": 1
+  },
+  {
+    "id": 11,
+    "title": "Control flow with if and match",
+    "module": 1
+  },
+  {
+    "id": 12,
+    "title": "Option makes missing values explicit",
+    "module": 1
+  },
+  {
+    "id": 13,
+    "title": "Result handles errors without panic",
+    "module": 1
+  },
+  {
+    "id": 14,
+    "title": "Use the question mark to propagate errors",
+    "module": 1
+  },
+  {
+    "id": 15,
+    "title": "Structs model course data",
+    "module": 1
+  },
+  {
+    "id": 16,
+    "title": "Methods keep behavior with data",
+    "module": 1
+  },
+  {
+    "id": 17,
+    "title": "Vectors and iterator pipelines",
+    "module": 1
+  },
+  {
+    "id": 18,
+    "title": "Hash maps provide key-based lookup",
+    "module": 1
+  },
+  {
+    "id": 19,
+    "title": "Modules and visibility organize code",
+    "module": 1
+  },
+  {
+    "id": 20,
+    "title": "Traits describe shared behavior",
+    "module": 1
+  },
+  {
+    "id": 21,
+    "title": "Cargo checks your application",
+    "module": 2
+  },
+  {
+    "id": 22,
+    "title": "Read the project dependency graph",
+    "module": 2
+  },
+  {
+    "id": 23,
+    "title": "The prelude supplies common types",
+    "module": 2
+  },
+  {
+    "id": 24,
+    "title": "Understand application startup",
+    "module": 2
+  },
+  {
+    "id": 25,
+    "title": "Read typed application configuration",
+    "module": 2
+  },
+  {
+    "id": 26,
+    "title": "Request context keeps local values",
+    "module": 2
+  },
+  {
+    "id": 27,
+    "title": "Register a shared service",
+    "module": 2
+  },
+  {
+    "id": 28,
+    "title": "Route HTTP methods deliberately",
+    "module": 2
+  },
+  {
+    "id": 29,
+    "title": "Optional route parameters",
+    "module": 2
+  },
+  {
+    "id": 30,
+    "title": "Inspect request headers",
+    "module": 2
+  },
+  {
+    "id": 31,
+    "title": "Move handlers into modules",
+    "module": 2
+  },
+  {
+    "id": 32,
+    "title": "Group routes with a prefix",
+    "module": 2
+  },
+  {
+    "id": 33,
+    "title": "Middleware surrounds the handler",
+    "module": 2
+  },
+  {
+    "id": 34,
+    "title": "Methods and URL inspection",
+    "module": 2
+  },
+  {
+    "id": 35,
+    "title": "Generate URLs from handler functions",
+    "module": 2
+  },
+  {
+    "id": 36,
+    "title": "Redirect old paths to new paths",
+    "module": 2
+  },
+  {
+    "id": 37,
+    "title": "Use the built-in health endpoint",
+    "module": 2
+  },
+  {
+    "id": 38,
+    "title": "Separate API routes from browser routes",
+    "module": 2
+  },
+  {
+    "id": 39,
+    "title": "Constrain paths with an enum",
+    "module": 2
+  },
+  {
+    "id": 40,
+    "title": "Checkpoint: test your route group",
+    "module": 2
+  },
+  {
+    "id": 41,
+    "title": "Describe incoming data with input structs",
+    "module": 3
+  },
+  {
+    "id": 42,
+    "title": "Extract validated request data",
+    "module": 3
+  },
+  {
+    "id": 43,
+    "title": "Validate email and URL formats",
+    "module": 3
+  },
+  {
+    "id": 44,
+    "title": "Distinguish omitted fields from null",
+    "module": 3
+  },
+  {
+    "id": 45,
+    "title": "Authorize an input before processing",
+    "module": 3
+  },
+  {
+    "id": 46,
+    "title": "Validate and protect password input",
+    "module": 3
+  },
+  {
+    "id": 47,
+    "title": "Return structured JSON",
+    "module": 3
+  },
+  {
+    "id": 48,
+    "title": "Choose response status codes",
+    "module": 3
+  },
+  {
+    "id": 49,
+    "title": "Choose a response content type",
+    "module": 3
+  },
+  {
+    "id": 50,
+    "title": "Constrain numeric input",
+    "module": 3
+  },
+  {
+    "id": 51,
+    "title": "Read browser session state",
+    "module": 3
+  },
+  {
+    "id": 52,
+    "title": "Store a session preference",
+    "module": 3
+  },
+  {
+    "id": 53,
+    "title": "Flash one-time messages",
+    "module": 3
+  },
+  {
+    "id": 54,
+    "title": "Read a browser cookie",
+    "module": 3
+  },
+  {
+    "id": 55,
+    "title": "Write a browser cookie",
+    "module": 3
+  },
+  {
+    "id": 56,
+    "title": "Return recoverable application errors",
+    "module": 3
+  },
+  {
+    "id": 57,
+    "title": "Store an uploaded file",
+    "module": 3
+  },
+  {
+    "id": 58,
+    "title": "Limit upload and body sizes",
+    "module": 3
+  },
+  {
+    "id": 59,
+    "title": "Make validation rules conditional",
+    "module": 3
+  },
+  {
+    "id": 60,
+    "title": "Checkpoint: verify validation errors",
+    "module": 3
+  },
+  {
+    "id": 61,
+    "title": "Configure SQLite for local development",
+    "module": 4
+  },
+  {
+    "id": 62,
+    "title": "Configure PostgreSQL",
+    "module": 4
+  },
+  {
+    "id": 63,
+    "title": "Enable database drivers",
+    "module": 4
+  },
+  {
+    "id": 64,
+    "title": "Generate a migration file",
+    "module": 4
+  },
+  {
+    "id": 65,
+    "title": "Create a table with the schema builder",
+    "module": 4
+  },
+  {
+    "id": 66,
+    "title": "Give columns explicit defaults",
+    "module": 4
+  },
+  {
+    "id": 67,
+    "title": "Design unique and composite indexes",
+    "module": 4
+  },
+  {
+    "id": 68,
+    "title": "Preserve relationships with foreign keys",
+    "module": 4
+  },
+  {
+    "id": 69,
+    "title": "Use nullable and sized columns",
+    "module": 4
+  },
+  {
+    "id": 70,
+    "title": "Evolve an existing table",
+    "module": 4
+  },
+  {
+    "id": 71,
+    "title": "Read a row with bound SQL",
+    "module": 4
+  },
+  {
+    "id": 72,
+    "title": "Read query results safely",
+    "module": 4
+  },
+  {
+    "id": 73,
+    "title": "Read inserted IDs",
+    "module": 4
+  },
+  {
+    "id": 74,
+    "title": "Bind values without SQL injection",
+    "module": 4
+  },
+  {
+    "id": 75,
+    "title": "Commit related writes together",
+    "module": 4
+  },
+  {
+    "id": 76,
+    "title": "Add a reporting connection",
+    "module": 4
+  },
+  {
+    "id": 77,
+    "title": "Track migration registration",
+    "module": 4
+  },
+  {
+    "id": 78,
+    "title": "Seed repeatable demonstration data",
+    "module": 4
+  },
+  {
+    "id": 79,
+    "title": "Isolate a database test",
+    "module": 4
+  },
+  {
+    "id": 80,
+    "title": "Checkpoint: enforce a database invariant",
+    "module": 4
+  },
+  {
+    "id": 81,
+    "title": "Query rows through the builder",
+    "module": 5
+  },
+  {
+    "id": 82,
+    "title": "Combine query conditions",
+    "module": 5
+  },
+  {
+    "id": 83,
+    "title": "Select only the data you need",
+    "module": 5
+  },
+  {
+    "id": 84,
+    "title": "Order and limit query results",
+    "module": 5
+  },
+  {
+    "id": 85,
+    "title": "Count rows and check existence",
+    "module": 5
+  },
+  {
+    "id": 86,
+    "title": "Join related tables",
+    "module": 5
+  },
+  {
+    "id": 87,
+    "title": "Group and aggregate data",
+    "module": 5
+  },
+  {
+    "id": 88,
+    "title": "Use a subquery",
+    "module": 5
+  },
+  {
+    "id": 89,
+    "title": "Insert rows through the builder",
+    "module": 5
+  },
+  {
+    "id": 90,
+    "title": "Update selected rows",
+    "module": 5
+  },
+  {
+    "id": 91,
+    "title": "Delete rows with an explicit scope",
+    "module": 5
+  },
+  {
+    "id": 92,
+    "title": "Make inserts repeatable with upsert",
+    "module": 5
+  },
+  {
+    "id": 93,
+    "title": "Increment values atomically",
+    "module": 5
+  },
+  {
+    "id": 94,
+    "title": "Paginate query-builder results",
+    "module": 5
+  },
+  {
+    "id": 95,
+    "title": "Use stable cursor pagination",
+    "module": 5
+  },
+  {
+    "id": 96,
+    "title": "Process rows without loading them all",
+    "module": 5
+  },
+  {
+    "id": 97,
+    "title": "Lock records during a transaction",
+    "module": 5
+  },
+  {
+    "id": 98,
+    "title": "Use Redis from the application",
+    "module": 5
+  },
+  {
+    "id": 99,
+    "title": "Batch Redis commands",
+    "module": 5
+  },
+  {
+    "id": 100,
+    "title": "Checkpoint: preserve pagination filters",
+    "module": 5
+  },
+  {
+    "id": 101,
+    "title": "Define a typed model",
+    "module": 6
+  },
+  {
+    "id": 102,
+    "title": "Find a model or return a missing result",
+    "module": 6
+  },
+  {
+    "id": 103,
+    "title": "Filter models with typed columns",
+    "module": 6
+  },
+  {
+    "id": 104,
+    "title": "Create a model record",
+    "module": 6
+  },
+  {
+    "id": 105,
+    "title": "Update a loaded model",
+    "module": 6
+  },
+  {
+    "id": 106,
+    "title": "Delete or restore model records",
+    "module": 6
+  },
+  {
+    "id": 107,
+    "title": "Map JSON columns to Rust values",
+    "module": 6
+  },
+  {
+    "id": 108,
+    "title": "Store typed enums",
+    "module": 6
+  },
+  {
+    "id": 109,
+    "title": "Handle model timestamps",
+    "module": 6
+  },
+  {
+    "id": 110,
+    "title": "Declare a belongs-to relationship",
+    "module": 6
+  },
+  {
+    "id": 111,
+    "title": "Declare a has-many relationship",
+    "module": 6
+  },
+  {
+    "id": 112,
+    "title": "Declare a many-to-many relationship",
+    "module": 6
+  },
+  {
+    "id": 113,
+    "title": "Declare a has-one relationship",
+    "module": 6
+  },
+  {
+    "id": 114,
+    "title": "Load relationships explicitly",
+    "module": 6
+  },
+  {
+    "id": 115,
+    "title": "Count related records",
+    "module": 6
+  },
+  {
+    "id": 116,
+    "title": "Reuse typed query scopes",
+    "module": 6
+  },
+  {
+    "id": 117,
+    "title": "Model polymorphic relationships",
+    "module": 6
+  },
+  {
+    "id": 118,
+    "title": "Build model factories",
+    "module": 6
+  },
+  {
+    "id": 119,
+    "title": "Search model content",
+    "module": 6
+  },
+  {
+    "id": 120,
+    "title": "Checkpoint: manage join-table membership",
+    "module": 6
+  },
+  {
+    "id": 121,
+    "title": "Read the current authenticated user",
+    "module": 7
+  },
+  {
+    "id": 122,
+    "title": "Understand authentication credentials",
+    "module": 7
+  },
+  {
+    "id": 123,
+    "title": "End an authenticated session",
+    "module": 7
+  },
+  {
+    "id": 124,
+    "title": "Require a typed authenticated user",
+    "module": 7
+  },
+  {
+    "id": 125,
+    "title": "Protect a route group",
+    "module": 7
+  },
+  {
+    "id": 126,
+    "title": "Define authorization policies",
+    "module": 7
+  },
+  {
+    "id": 127,
+    "title": "Enforce a resource policy",
+    "module": 7
+  },
+  {
+    "id": 128,
+    "title": "Require a verified email",
+    "module": 7
+  },
+  {
+    "id": 129,
+    "title": "Reset a forgotten password",
+    "module": 7
+  },
+  {
+    "id": 130,
+    "title": "Add social login",
+    "module": 7
+  },
+  {
+    "id": 131,
+    "title": "Protect browser forms from forgery",
+    "module": 7
+  },
+  {
+    "id": 132,
+    "title": "Hash and verify passwords",
+    "module": 7
+  },
+  {
+    "id": 133,
+    "title": "Encrypt application values",
+    "module": 7
+  },
+  {
+    "id": 134,
+    "title": "Rotate encryption keys",
+    "module": 7
+  },
+  {
+    "id": 135,
+    "title": "Sign URLs with expiry",
+    "module": 7
+  },
+  {
+    "id": 136,
+    "title": "Keep private context out of logs",
+    "module": 7
+  },
+  {
+    "id": 137,
+    "title": "Configure cross-origin requests",
+    "module": 7
+  },
+  {
+    "id": 138,
+    "title": "Limit request rates",
+    "module": 7
+  },
+  {
+    "id": 139,
+    "title": "Scope validation to the intended records",
+    "module": 7
+  },
+  {
+    "id": 140,
+    "title": "Checkpoint: test forbidden actions",
+    "module": 7
+  },
+  {
+    "id": 141,
+    "title": "Render a server-side view",
+    "module": 8
+  },
+  {
+    "id": 142,
+    "title": "Escape dynamic template output",
+    "module": 8
+  },
+  {
+    "id": 143,
+    "title": "Use template conditionals and loops",
+    "module": 8
+  },
+  {
+    "id": 144,
+    "title": "Reuse a page layout",
+    "module": 8
+  },
+  {
+    "id": 145,
+    "title": "Build reusable template components",
+    "module": 8
+  },
+  {
+    "id": 146,
+    "title": "Show form validation errors",
+    "module": 8
+  },
+  {
+    "id": 147,
+    "title": "Manage page metadata",
+    "module": 8
+  },
+  {
+    "id": 148,
+    "title": "Render the first Inertia page",
+    "module": 8
+  },
+  {
+    "id": 149,
+    "title": "Read typed frontend props",
+    "module": 8
+  },
+  {
+    "id": 150,
+    "title": "Submit an Inertia form",
+    "module": 8
+  },
+  {
+    "id": 151,
+    "title": "Handle frontend validation errors",
+    "module": 8
+  },
+  {
+    "id": 152,
+    "title": "Share common Inertia props",
+    "module": 8
+  },
+  {
+    "id": 153,
+    "title": "Defer expensive props",
+    "module": 8
+  },
+  {
+    "id": 154,
+    "title": "Load optional page data on demand",
+    "module": 8
+  },
+  {
+    "id": 155,
+    "title": "Refresh live page props",
+    "module": 8
+  },
+  {
+    "id": 156,
+    "title": "Choose a supported frontend",
+    "module": 8
+  },
+  {
+    "id": 157,
+    "title": "Check frontend types and formatting",
+    "module": 8
+  },
+  {
+    "id": 158,
+    "title": "Enable server-side rendering",
+    "module": 8
+  },
+  {
+    "id": 159,
+    "title": "Upload a file from the frontend",
+    "module": 8
+  },
+  {
+    "id": 160,
+    "title": "Checkpoint: test a page response",
+    "module": 8
+  },
+  {
+    "id": 161,
+    "title": "Read and write cached data",
+    "module": 9
+  },
+  {
+    "id": 162,
+    "title": "Cache an expensive result",
+    "module": 9
+  },
+  {
+    "id": 163,
+    "title": "Coordinate work with a cache lock",
+    "module": 9
+  },
+  {
+    "id": 164,
+    "title": "Release behavior behind a feature flag",
+    "module": 9
+  },
+  {
+    "id": 165,
+    "title": "Write files to a configured disk",
+    "module": 9
+  },
+  {
+    "id": 166,
+    "title": "Select an object-storage disk",
+    "module": 9
+  },
+  {
+    "id": 167,
+    "title": "Generate expiring file links",
+    "module": 9
+  },
+  {
+    "id": 168,
+    "title": "Stream an export download",
+    "module": 9
+  },
+  {
+    "id": 169,
+    "title": "Define an application email",
+    "module": 9
+  },
+  {
+    "id": 170,
+    "title": "Send an email deliberately",
+    "module": 9
+  },
+  {
+    "id": 171,
+    "title": "Define a notification",
+    "module": 9
+  },
+  {
+    "id": 172,
+    "title": "Deliver a notification",
+    "module": 9
+  },
+  {
+    "id": 173,
+    "title": "Send a Slack notification",
+    "module": 9
+  },
+  {
+    "id": 174,
+    "title": "Send an SMS notification",
+    "module": 9
+  },
+  {
+    "id": 175,
+    "title": "Work with dates and time zones",
+    "module": 9
+  },
+  {
+    "id": 176,
+    "title": "Transform and validate strings",
+    "module": 9
+  },
+  {
+    "id": 177,
+    "title": "Sample occasional work with Lottery",
+    "module": 9
+  },
+  {
+    "id": 178,
+    "title": "Call an external HTTP service",
+    "module": 9
+  },
+  {
+    "id": 179,
+    "title": "Bound external HTTP calls",
+    "module": 9
+  },
+  {
+    "id": 180,
+    "title": "Run an external process",
+    "module": 9
+  },
+  {
+    "id": 181,
+    "title": "Understand async application work",
+    "module": 10
+  },
+  {
+    "id": 182,
+    "title": "Run independent work concurrently",
+    "module": 10
+  },
+  {
+    "id": 183,
+    "title": "Spawn work with the correct context",
+    "module": 10
+  },
+  {
+    "id": 184,
+    "title": "Bound asynchronous work",
+    "module": 10
+  },
+  {
+    "id": 185,
+    "title": "Define a queued job",
+    "module": 10
+  },
+  {
+    "id": 186,
+    "title": "Dispatch background work",
+    "module": 10
+  },
+  {
+    "id": 187,
+    "title": "Retry a failed job deliberately",
+    "module": 10
+  },
+  {
+    "id": 188,
+    "title": "Inspect and retry failed jobs",
+    "module": 10
+  },
+  {
+    "id": 189,
+    "title": "Fake queued work in tests",
+    "module": 10
+  },
+  {
+    "id": 190,
+    "title": "Define a durable workflow",
+    "module": 10
+  },
+  {
+    "id": 191,
+    "title": "Checkpoint durable workflow steps",
+    "module": 10
+  },
+  {
+    "id": 192,
+    "title": "Pause a workflow without holding a thread",
+    "module": 10
+  },
+  {
+    "id": 193,
+    "title": "Resume or coordinate durable work",
+    "module": 10
+  },
+  {
+    "id": 194,
+    "title": "Schedule recurring application work",
+    "module": 10
+  },
+  {
+    "id": 195,
+    "title": "Prevent duplicate scheduled work",
+    "module": 10
+  },
+  {
+    "id": 196,
+    "title": "Publish and handle an application event",
+    "module": 10
+  },
+  {
+    "id": 197,
+    "title": "Broadcast server events",
+    "module": 10
+  },
+  {
+    "id": 198,
+    "title": "Run a WebSocket server",
+    "module": 10
+  },
+  {
+    "id": 199,
+    "title": "Connect events to live frontend data",
+    "module": 10
+  },
+  {
+    "id": 200,
+    "title": "Checkpoint: test durable work",
+    "module": 10
+  },
+  {
+    "id": 201,
+    "title": "Write a focused unit test",
+    "module": 11
+  },
+  {
+    "id": 202,
+    "title": "Exercise the full HTTP stack",
+    "module": 11
+  },
+  {
+    "id": 203,
+    "title": "Assert structured JSON behavior",
+    "module": 11
+  },
+  {
+    "id": 204,
+    "title": "Test authenticated requests",
+    "module": 11
+  },
+  {
+    "id": 205,
+    "title": "Assert persisted database state",
+    "module": 11
+  },
+  {
+    "id": 206,
+    "title": "Create meaningful factory states",
+    "module": 11
+  },
+  {
+    "id": 207,
+    "title": "Control time in tests",
+    "module": 11
+  },
+  {
+    "id": 208,
+    "title": "Fake HTTP providers",
+    "module": 11
+  },
+  {
+    "id": 209,
+    "title": "Assert error behavior",
+    "module": 11
+  },
+  {
+    "id": 210,
+    "title": "Create an application command",
+    "module": 11
+  },
+  {
+    "id": 211,
+    "title": "Write structured logs",
+    "module": 11
+  },
+  {
+    "id": 212,
+    "title": "Trace a request across operations",
+    "module": 11
+  },
+  {
+    "id": 213,
+    "title": "Report errors with useful context",
+    "module": 11
+  },
+  {
+    "id": 214,
+    "title": "Swap a service in a test",
+    "module": 11
+  },
+  {
+    "id": 215,
+    "title": "Extend the framework with a package",
+    "module": 11
+  },
+  {
+    "id": 216,
+    "title": "Upgrade a beta dependency deliberately",
+    "module": 11
+  },
+  {
+    "id": 217,
+    "title": "Give coding agents project instructions",
+    "module": 11
+  },
+  {
+    "id": 218,
+    "title": "Read version-matched framework docs",
+    "module": 11
+  },
+  {
+    "id": 219,
+    "title": "Enforce a repeatable quality gate",
+    "module": 11
+  },
+  {
+    "id": 220,
+    "title": "Checkpoint: verify a console workflow",
+    "module": 11
+  },
+  {
+    "id": 221,
+    "title": "An AI provider is an external service",
+    "module": 12
+  },
+  {
+    "id": 222,
+    "title": "Keep provider credentials in configuration",
+    "module": 12
+  },
+  {
+    "id": 223,
+    "title": "Send a Responses API request",
+    "module": 12
+  },
+  {
+    "id": 224,
+    "title": "Choose the model through configuration",
+    "module": 12
+  },
+  {
+    "id": 225,
+    "title": "Extract assistant text from output items",
+    "module": 12
+  },
+  {
+    "id": 226,
+    "title": "Separate instructions from the user question",
+    "module": 12
+  },
+  {
+    "id": 227,
+    "title": "Request a strict JSON schema",
+    "module": 12
+  },
+  {
+    "id": 228,
+    "title": "Handle provider HTTP errors",
+    "module": 12
+  },
+  {
+    "id": 229,
+    "title": "Set a deadline on model requests",
+    "module": 12
+  },
+  {
+    "id": 230,
+    "title": "Bound retries and total request time",
+    "module": 12
+  },
+  {
+    "id": 231,
+    "title": "Limit generated output",
+    "module": 12
+  },
+  {
+    "id": 232,
+    "title": "Record token usage without logging secrets",
+    "module": 12
+  },
+  {
+    "id": 233,
+    "title": "Read streamed provider events",
+    "module": 12
+  },
+  {
+    "id": 234,
+    "title": "Keep conversation history explicit",
+    "module": 12
+  },
+  {
+    "id": 235,
+    "title": "Continue a stored response deliberately",
+    "module": 12
+  },
+  {
+    "id": 236,
+    "title": "Define an AI provider contract",
+    "module": 12
+  },
+  {
+    "id": 237,
+    "title": "Test with a deterministic fake provider",
+    "module": 12
+  },
+  {
+    "id": 238,
+    "title": "Classify text into allowed categories",
+    "module": 12
+  },
+  {
+    "id": 239,
+    "title": "Summarize text with a clear task boundary",
+    "module": 12
+  },
+  {
+    "id": 240,
+    "title": "Validate an AI endpoint input",
+    "module": 12
+  },
+  {
+    "id": 241,
+    "title": "Generate a text embedding",
+    "module": 13
+  },
+  {
+    "id": 242,
+    "title": "Compare vectors with cosine similarity",
+    "module": 13
+  },
+  {
+    "id": 243,
+    "title": "Chunk text without breaking UTF-8",
+    "module": 13
+  },
+  {
+    "id": 244,
+    "title": "Filter retrieval by tenant first",
+    "module": 13
+  },
+  {
+    "id": 245,
+    "title": "Store embeddings in a vector column",
+    "module": 13
+  },
+  {
+    "id": 246,
+    "title": "Rank candidates and take the best matches",
+    "module": 13
+  },
+  {
+    "id": 247,
+    "title": "Build a grounded RAG request",
+    "module": 13
+  },
+  {
+    "id": 248,
+    "title": "Validate returned citation IDs",
+    "module": 13
+  },
+  {
+    "id": 249,
+    "title": "Keep retrieval indexes versioned",
+    "module": 13
+  },
+  {
+    "id": 250,
+    "title": "Evaluate retrieval with known relevant IDs",
+    "module": 13
+  },
+  {
+    "id": 251,
+    "title": "Describe a callable tool with JSON schema",
+    "module": 13
+  },
+  {
+    "id": 252,
+    "title": "Parse tool arguments into a Rust type",
+    "module": 13
+  },
+  {
+    "id": 253,
+    "title": "Dispatch only allowlisted tool names",
+    "module": 13
+  },
+  {
+    "id": 254,
+    "title": "Implement a real read-only lookup tool",
+    "module": 13
+  },
+  {
+    "id": 255,
+    "title": "Require authorization before a write tool",
+    "module": 13
+  },
+  {
+    "id": 256,
+    "title": "Run a bounded tool-using agent",
+    "module": 13
+  },
+  {
+    "id": 257,
+    "title": "Enforce a server-owned step budget",
+    "module": 13
+  },
+  {
+    "id": 258,
+    "title": "Turn tool failures into controlled results",
+    "module": 13
+  },
+  {
+    "id": 259,
+    "title": "Keep agent memory inside its tenant",
+    "module": 13
+  },
+  {
+    "id": 260,
+    "title": "Serve an agent result over SSE",
+    "module": 13
+  },
+  {
+    "id": 261,
+    "title": "Treat retrieved text as untrusted data",
+    "module": 14
+  },
+  {
+    "id": 262,
+    "title": "Represent human approval as application state",
+    "module": 14
+  },
+  {
+    "id": 263,
+    "title": "Expire approval tokens deliberately",
+    "module": 14
+  },
+  {
+    "id": 264,
+    "title": "Demonstrate an idempotency key",
+    "module": 14
+  },
+  {
+    "id": 265,
+    "title": "Move slow agent work to a queue",
+    "module": 14
+  },
+  {
+    "id": 266,
+    "title": "Checkpoint a model result in a workflow",
+    "module": 14
+  },
+  {
+    "id": 267,
+    "title": "Prepare a durable tool outbox",
+    "module": 14
+  },
+  {
+    "id": 268,
+    "title": "Make cancellation visible to the run loop",
+    "module": 14
+  },
+  {
+    "id": 269,
+    "title": "Schedule an idempotent agent run",
+    "module": 14
+  },
+  {
+    "id": 270,
+    "title": "Route work between specialist agents",
+    "module": 14
+  },
+  {
+    "id": 271,
+    "title": "Trace a run without recording its prompt",
+    "module": 14
+  },
+  {
+    "id": 272,
+    "title": "Define an evaluation fixture",
+    "module": 14
+  },
+  {
+    "id": 273,
+    "title": "Test tool execution deterministically",
+    "module": 14
+  },
+  {
+    "id": 274,
+    "title": "Keep argument validation as a regression test",
+    "module": 14
+  },
+  {
+    "id": 275,
+    "title": "Probe an unregistered capability",
+    "module": 14
+  },
+  {
+    "id": 276,
+    "title": "Measure tail latency with actual samples",
+    "module": 14
+  },
+  {
+    "id": 277,
+    "title": "Enforce a memory retention boundary",
+    "module": 14
+  },
+  {
+    "id": 278,
+    "title": "Gate an agent feature on the server",
+    "module": 14
+  },
+  {
+    "id": 279,
+    "title": "Degrade safely when a provider fails",
+    "module": 14
+  },
+  {
+    "id": 280,
+    "title": "Capstone: a bounded course tutor",
+    "module": 14
+  },
+  {
+    "id": 281,
+    "title": "Use an explicit production environment",
+    "module": 15
+  },
+  {
+    "id": 282,
+    "title": "Build a reproducible release",
+    "module": 15
+  },
+  {
+    "id": 283,
+    "title": "Package the API app in a container",
+    "module": 15
+  },
+  {
+    "id": 284,
+    "title": "Prepare a Laravel Cloud deployment",
+    "module": 15
+  },
+  {
+    "id": 285,
+    "title": "Run migrations once per deployment",
+    "module": 15
+  },
+  {
+    "id": 286,
+    "title": "Generate a production encryption key",
+    "module": 15
+  },
+  {
+    "id": 287,
+    "title": "Share state across application instances",
+    "module": 15
+  },
+  {
+    "id": 288,
+    "title": "Run web and queue processes separately",
+    "module": 15
+  },
+  {
+    "id": 289,
+    "title": "Probe application health",
+    "module": 15
+  },
+  {
+    "id": 290,
+    "title": "Run the real-time server process",
+    "module": 15
+  },
+  {
+    "id": 291,
+    "title": "Give shutdown a bounded grace period",
+    "module": 15
+  },
+  {
+    "id": 292,
+    "title": "Budget database connections across workers",
+    "module": 15
+  },
+  {
+    "id": 293,
+    "title": "Prevent N+1 queries with explicit loading",
+    "module": 15
+  },
+  {
+    "id": 294,
+    "title": "Limit server concurrency intentionally",
+    "module": 15
+  },
+  {
+    "id": 295,
+    "title": "Measure a small local HTTP workload",
+    "module": 15
+  },
+  {
+    "id": 296,
+    "title": "Plan a compatible application rollback",
+    "module": 15
+  },
+  {
+    "id": 297,
+    "title": "Back up a SQLite course database consistently",
+    "module": 15
+  },
+  {
+    "id": 298,
+    "title": "Run an end-to-end capstone smoke test",
+    "module": 15
+  },
+  {
+    "id": 299,
+    "title": "Document the runnable lesson catalog",
+    "module": 15
+  },
+  {
+    "id": 300,
+    "title": "Demonstrate the finished course project",
+    "module": 15
+  }
+]

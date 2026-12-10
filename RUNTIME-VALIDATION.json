@@ -1,0 +1,486 @@
+{
+  "native_windows_validation": {
+    "date": "2026-12-08",
+    "result": "passed",
+    "toolchain": "Rust 1.99.0 GNU + LLVM MinGW MSVCRT Clang/LLD",
+    "tests_passed": 30,
+    "tests_failed": 0,
+    "tests_ignored": 0,
+    "binary_build": "passed",
+    "commands": [
+      "cargo test --offline --locked",
+      "cargo build --offline --locked --bins"
+    ],
+    "linker_fix": "Matching LLVM MinGW MSVCRT Clang/LLD with Rust self-contained CRT disabled; process-local setup only",
+    "sqlite_compatibility": "Vendored sqlx-sqlite 0.9.1 escapes drive colons and backslashes when serializing SQLite URLs",
+    "compatibility_regression": "Five SQLite URL tests passed, including Windows drive/UNC and named-memory paths",
+    "patch_notes": "vendor/sqlx-sqlite/PATCH-NOTES.txt",
+    "evidence": "validation-logs/native-windows-tests.log",
+    "limits": [
+      "The Windows MSVC toolchain was not tested",
+      "Default suite; optional external services are recorded separately"
+    ]
+  },
+  "container_validation": {
+    "date": "2026-12-08",
+    "passed": true,
+    "image": "course-ai-capstone:verification",
+    "image_id": "sha256:e3ee31cfb42469fa769ba5e83634601372c1ff8787b272f3b0aa7df824f16b06",
+    "image_bytes": 2405587669,
+    "build": "docker build --progress=plain --tag course-ai-capstone:verification .",
+    "environment": "production with generated test APP_KEY and private bearer token",
+    "checks": [
+      "release image build",
+      "migrations and repeat migration",
+      "seven real HTTP smoke checks",
+      "wrong bearer token rejected",
+      "default demo token refused in production",
+      "SQLite integrity and required tables",
+      "persistent migrations after container restart",
+      "lesson297 SQLite backup procedure and integrity check",
+      "restored backup served database-backed RAG endpoint in a separate container",
+      "32 successful concurrent loopback health probes",
+      "no private .env or build target in runtime app directory",
+      "no application secrets baked into image ENV"
+    ],
+    "provider_calls": 0,
+    "cloud_deployment": false,
+    "cleanup": "Owned containers and network removed; temporary SQLite data removed",
+    "reproduction": "Build Dockerfile; configure production environment; migrate --force; run scripts/http-smoke.py with COURSE_SMOKE_URL and COURSE_SMOKE_TOKEN"
+  },
+  "live_openai_validation": {
+    "passed": true,
+    "model": "gpt-4.1-mini",
+    "embedding_model": "text-embedding-3-small",
+    "live_provider_calls_tested": true,
+    "lessons": [
+      {
+        "lesson": 221,
+        "passed": true
+      },
+      {
+        "lesson": 222,
+        "passed": true
+      },
+      {
+        "lesson": 223,
+        "passed": true
+      },
+      {
+        "lesson": 224,
+        "passed": true
+      },
+      {
+        "lesson": 225,
+        "passed": true
+      },
+      {
+        "lesson": 226,
+        "passed": true
+      },
+      {
+        "lesson": 227,
+        "passed": true
+      },
+      {
+        "lesson": 228,
+        "passed": true
+      },
+      {
+        "lesson": 229,
+        "passed": true
+      },
+      {
+        "lesson": 230,
+        "passed": true
+      },
+      {
+        "lesson": 231,
+        "passed": true
+      },
+      {
+        "lesson": 232,
+        "passed": true
+      },
+      {
+        "lesson": 233,
+        "passed": true
+      },
+      {
+        "lesson": 234,
+        "passed": true
+      },
+      {
+        "lesson": 235,
+        "passed": true
+      },
+      {
+        "lesson": 238,
+        "passed": true
+      },
+      {
+        "lesson": 239,
+        "passed": true
+      },
+      {
+        "lesson": 240,
+        "passed": true
+      },
+      {
+        "lesson": 241,
+        "passed": true
+      },
+      {
+        "lesson": 247,
+        "passed": true
+      },
+      {
+        "lesson": 256,
+        "passed": true
+      },
+      {
+        "lesson": 260,
+        "passed": true
+      },
+      {
+        "lesson": 261,
+        "passed": true
+      },
+      {
+        "lesson": 265,
+        "passed": true
+      },
+      {
+        "lesson": 266,
+        "passed": true
+      },
+      {
+        "lesson": 270,
+        "passed": true
+      },
+      {
+        "lesson": 271,
+        "passed": true
+      },
+      {
+        "lesson": 279,
+        "passed": true
+      },
+      {
+        "lesson": 280,
+        "passed": true
+      }
+    ],
+    "additional_checks": [
+      {
+        "name": "live embedding, persisted RAG retrieval, grounded cited answer and version filter",
+        "passed": true
+      },
+      {
+        "name": "actual queued AI job and persisted workflow completed with live provider",
+        "passed": true
+      }
+    ],
+    "cleanup": "Owned app/worker processes stopped and disposable database removed",
+    "private_key_in_report": false,
+    "date": "2026-12-09",
+    "platform": "native Windows GNU Rust 1.99.0",
+    "automated_tests_passed_after_lesson240_fix": 30,
+    "configuration": "Shared private .env; no key copied into lesson source, templates or archives",
+    "authoring_reproduction": "powershell -NoProfile -ExecutionPolicy Bypass -File .course-tools/verify-live-openai.ps1"
+  },
+  "pgvector_validation": {
+    "passed": true,
+    "date": "2026-12-09",
+    "lesson": 245,
+    "platform": "native Windows GNU Rust 1.99.0",
+    "image": "pgvector/pgvector:0.8.2-pg17",
+    "image_id": "sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966",
+    "pgvector_version": "0.8.2",
+    "dimensions": 1536,
+    "checks": [
+      "PostgreSQL migrations and repeat no-op",
+      "missing bearer rejected",
+      "actual lesson API created extension, vector column and cosine HNSW index",
+      "known 1536-dimensional vectors inserted and ranked correctly",
+      "wrong vector dimension rejected without persisting an invalid row",
+      "PostgreSQL-backed empty-evidence RAG returned without a provider call",
+      "data survived database restart and app restarted successfully"
+    ],
+    "provider_calls": 0,
+    "private_env_modified": false,
+    "synthetic_vectors": true,
+    "limit": "The pgvector schema exercise is separate from the SQLite reference RAG pipeline",
+    "reproduction": "powershell -NoProfile -ExecutionPolicy Bypass -File .course-tools/verify-pgvector-runtime.ps1",
+    "cleanup": "Owned native app processes, PostgreSQL container, anonymous volume and network removed"
+  },
+  "local_production_validation": {
+    "passed": true,
+    "date": "2026-12-09",
+    "image": "course-ai-capstone:production-local",
+    "checks": [
+      {
+        "name": "locked service-enabled release build",
+        "lessons": [
+          282,
+          287,
+          290
+        ],
+        "passed": true,
+        "features": [
+          "production-services"
+        ]
+      },
+      {
+        "name": "production migrations and repeat no-op",
+        "lessons": [
+          285
+        ],
+        "passed": true
+      },
+      {
+        "name": "shared Redis sessions, queue and cache across replicas",
+        "lessons": [
+          287,
+          288
+        ],
+        "passed": true
+      },
+      {
+        "name": "database pool budget across web and worker roles",
+        "lessons": [
+          292
+        ],
+        "passed": true,
+        "configured_processes": 3,
+        "max_connections_each": 2,
+        "configured_total_upper_bound": 6,
+        "observed_web_counts": {
+          "web-b": 2,
+          "web-a": 2
+        },
+        "worker_note": "The checkpoint worker uses Redis; its PostgreSQL pool remains unused"
+      },
+      {
+        "name": "graceful drain",
+        "lessons": [
+          291
+        ],
+        "passed": true,
+        "shutdown_timeout_seconds": 20,
+        "response_status": 200
+      },
+      {
+        "name": "shutdown deadline returns 503",
+        "lessons": [
+          291
+        ],
+        "passed": true,
+        "shutdown_timeout_seconds": 2,
+        "response_status": 503
+      },
+      {
+        "name": "native server connection cap boundary",
+        "lessons": [
+          294
+        ],
+        "passed": true,
+        "connection_limit": 2
+      },
+      {
+        "name": "reverse-proxy keep-alive and incomplete-header timeouts",
+        "lessons": [
+          294
+        ],
+        "passed": true,
+        "idle_timeout_seconds": 2,
+        "observed_idle_close_seconds": 2.002,
+        "version_note": "Laravel Rust 0.2.0 has no SERVER_IDLE_TIMEOUT option; Nginx enforces this boundary"
+      },
+      {
+        "name": "twenty-request local latency probe",
+        "lessons": [
+          295
+        ],
+        "passed": true,
+        "median_ms": 3.512,
+        "p95_ms": 107.143
+      },
+      {
+        "name": "service-enabled Reverb signed publish and WebSocket delivery",
+        "lessons": [
+          290
+        ],
+        "passed": true
+      },
+      {
+        "name": "known-good Git checkout rebuilt and rolled back against unchanged schema",
+        "lessons": [
+          296
+        ],
+        "passed": true,
+        "baseline_commit": "59248403c0aac31fdb34d6c2e19aa305aa53264b",
+        "candidate_commit": "f51b72b88a44b82325a8390d083a4288f165558f",
+        "observed_candidate_title_changed": true,
+        "original_title_restored": true,
+        "shared_cache_preserved": true,
+        "migration_rows_preserved": true
+      }
+    ],
+    "external_provider_calls": 0,
+    "image_id": "sha256:e41ecfffcd7bb2a6bc39636223cb622a754461ab2c8b96431e3688a3102f87dc",
+    "rollback_executed": true,
+    "cleanup": "Owned containers, anonymous volumes, network, candidate images, Git checkout and generated credentials removed",
+    "command": "python scripts/verify-production.py",
+    "prerequisites": "Docker Engine/Desktop, Git, Python 3; pip install -r scripts/requirements-production.txt",
+    "cloud_deployment": false,
+    "limits": [
+      "Disposable local services; no cloud rollout was performed",
+      "Twenty HTTP latency samples are a correctness exercise, not a capacity benchmark",
+      "Checkpoint worker uses Redis; its PostgreSQL connection budget is configured but unused"
+    ]
+  },
+  "production_profile_native_validation": {
+    "date": "2026-12-09",
+    "passed": true,
+    "feature": "production-services",
+    "tests_passed": 30,
+    "tests_failed": 0,
+    "tests_ignored": 0,
+    "format_check": "passed",
+    "all_target_check": "passed",
+    "binary_build": "passed",
+    "clippy": "passed with one pre-existing needless_lifetimes warning in lesson244",
+    "existing_dependency_versions_preserved": true,
+    "optional_packages_added": 18,
+    "commands": [
+      "cargo check --offline --all-targets --features production-services",
+      "cargo test --offline --locked --features production-services",
+      "cargo build --offline --locked --features production-services",
+      "cargo fmt --check",
+      "cargo clippy --offline --all-targets --locked --features production-services"
+    ]
+  },
+  "authoring_git_baseline": {
+    "commit": "aff54a4cf50f7e78435603293940c944b6b16231",
+    "tag": "course-production-baseline",
+    "repository": "practical-apps/04-ai-capstone",
+    "private_key_excluded": true,
+    "remote_changes": false
+  },
+  "observability_validation": {
+    "passed": true,
+    "date": "2026-12-10",
+    "checks": [
+      "local receiver refuses unauthenticated exports",
+      "capstone successful request exports its supplied trace context",
+      "lesson 271 domain span is a child of the failed HTTP request",
+      "missing provider key produces a traced failure without a paid model call",
+      "lesson 212 exports correlated HTTP, domain and cache spans",
+      "application exporters supply the configured OTLP authentication header"
+    ],
+    "collector_image": "otel/opentelemetry-collector:0.166.0",
+    "accepted_export_batches": 4,
+    "unauthenticated_exports_rejected": 1,
+    "paid_model_calls": 0,
+    "hosted_trace_delivery_verified": true,
+    "private_env_modified": false,
+    "cleanup": "Owned apps, receiver, collector, network and temporary databases removed",
+    "limit": "Lesson 271 export uses its deliberate missing-key failure path; successful tool execution is covered by the HTTP-fake application test",
+    "feature": "observability",
+    "combined_profile": [
+      "production-services",
+      "observability"
+    ],
+    "tests_passed": 31,
+    "tests_failed": 0,
+    "tests_ignored": 0,
+    "format_check": "passed",
+    "native_binary_build": "passed",
+    "clippy": "passed with the existing needless_lifetimes warning in lesson244",
+    "existing_locked_packages_preserved": true,
+    "new_optional_packages": 10,
+    "commands": [
+      "cargo test --offline --locked --features production-services,observability",
+      "cargo fmt --check",
+      "cargo clippy --offline --locked --all-targets --features production-services,observability",
+      "cargo build --offline --locked --features production-services,observability --bin course-ai-capstone",
+      "python scripts/verify-traces.py --binary <capstone-binary> --services-binary <app03-binary>"
+    ],
+    "evidence": "validation-logs/trace-export.json (private logs excluded from archives)",
+    "hosted_follow_up_evidence": "hosted_tracing_validation"
+  },
+  "cloud_deployment_preparation": {
+    "date": "2026-12-10",
+    "review_plan": "cloud-plan.json",
+    "toolchain": "rust-toolchain.toml",
+    "prepared": true,
+    "private_secret_draft_prepared": true,
+    "cloud_app_key_copied": false,
+    "repository_published": false,
+    "resources_created": false,
+    "deployed": false,
+    "remaining": [
+      "Laravel Cloud account authentication and organization",
+      "private repository publication and selected-repository connection",
+      "resource cost review and attachment",
+      "actual hosted deployment and validation"
+    ],
+    "standalone_source_prepared": true,
+    "standalone_source_files": 234,
+    "standalone_git_history_scanned": true,
+    "source_zip_verified": true,
+    "git_bundle_verified": true,
+    "source_secrets_scan_passed": true,
+    "setup_guide": "CLOUD-SETUP.txt",
+    "proposed_worker_placement": "One background process on the App cluster",
+    "proposed_cache": "Laravel Valkey (Redis-compatible)"
+  },
+  "hosted_tracing_validation": {
+    "date": "2026-12-10",
+    "provider": "Grafana Cloud",
+    "lessons": [
+      212,
+      271
+    ],
+    "status": "passed",
+    "passed": true,
+    "hosted_trace_delivery_verified": true,
+    "application_requests_passed": true,
+    "provider_acceptance_confirmed": true,
+    "accepted_export_batches": 2,
+    "exported_bytes": 4782,
+    "rejected_spans": 0,
+    "trace_ids_verified_in_hosted_ui": 3,
+    "checks": [
+      "Grafana Tempo returned all three exact generated trace IDs",
+      "Lesson 212 shows HTTP, published_titles, cache.get, SELECT posts and cache.put spans",
+      "Lesson 271 shows the answer child span under an HTTP 500 error span with the expected missing-key message",
+      "Successful capstone catalog request appears under course-ai-capstone"
+    ],
+    "application_authentication_header_verified": true,
+    "provider_http_statuses": [
+      200,
+      200
+    ],
+    "lesson212_observed_spans": [
+      "POST /api/labs/{id}/runs",
+      "published_titles",
+      "cache.get",
+      "SELECT posts",
+      "cache.put"
+    ],
+    "lesson271_observed_spans": [
+      "POST /api/live-lessons/{id}/runs",
+      "answer"
+    ],
+    "lesson271_http_status": 500,
+    "lesson271_status": "Error",
+    "paid_model_calls": 0,
+    "normal_sdk_disabled": true,
+    "credentials_in_public_report": false,
+    "cleanup": "Owned native apps and relay stopped; disposable databases removed; normal private SDK settings remain disabled",
+    "limit": "Lesson 271 hosted export exercised its deliberate missing-provider-key failure path; successful tool execution remains covered by the existing HTTP-fake test and prior live AI validation.",
+    "evidence": "../04-ai-capstone/validation-logs/hosted-traces.json and hosted-*-ui.txt (private and excluded from packages)"
+  }
+}

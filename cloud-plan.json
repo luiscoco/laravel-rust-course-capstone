@@ -1,0 +1,82 @@
+{
+  "status": "prepared_for_review_not_deployed",
+  "application": "course-ai-capstone",
+  "provider": "Laravel Cloud",
+  "runtime": "Laravel Rust",
+  "rust_toolchain": "1.99.0",
+  "source_root": "Repository root when publishing this app on its own",
+  "build_command": "cargo build --release --locked --features production-services,observability --bin course-ai-capstone",
+  "deploy_command": "/var/www/bin/course-ai-capstone migrate --force",
+  "start_command": "/var/www/bin/course-ai-capstone",
+  "queue_worker_command": "/var/www/bin/course-ai-capstone queue:work --sleep=1 --max-time=3600",
+  "startup_health_path": "/up",
+  "readiness_health_path": "/up",
+  "database": "Attached PostgreSQL with provider-injected DATABASE_URL",
+  "cache_and_queue": "Attached Laravel Valkey (Redis-compatible) with provider-injected REDIS_URL",
+  "initial_resource_proposal": {
+    "plan": "Starter; review the subscription and resource estimate before provisioning",
+    "environments": 1,
+    "app_compute": "Smallest Flex size suitable for the measured workload; start review at 512 MiB",
+    "app_replicas": 1,
+    "autoscaling": false,
+    "database": "Smallest Serverless Postgres compute offered, in the app region",
+    "cache": "Smallest Flex Laravel Valkey, in the app region; disable automatic upgrades",
+    "worker_placement": "One background process on the App cluster",
+    "dedicated_worker_cluster": false,
+    "preview_environments": false,
+    "scheduler": false,
+    "scale_to_zero": "Enable on app, database and cache where supported; verify worker behavior during hosted testing",
+    "spending_control": "Use the approved organization budget and Stop all compute, retaining room for subscription and storage charges"
+  },
+  "environment": {
+    "DB_MAX_CONNECTIONS": "2",
+    "CACHE_STORE": "redis",
+    "SESSION_DRIVER": "redis",
+    "SESSION_SECURE_COOKIE": "true",
+    "QUEUE_CONNECTION": "redis",
+    "WORKFLOW_STORE": "database",
+    "MAIL_MAILER": "log",
+    "SMS_SENDER": "log",
+    "BROADCAST_CONNECTION": "log",
+    "INERTIA_SSR": "false",
+    "OTEL_SDK_DISABLED": "true"
+  },
+  "private_values_to_supply": [
+    "COURSE_API_TOKEN",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "EMBEDDING_MODEL",
+    "OTEL_EXPORTER_OTLP_ENDPOINT when hosted tracing is enabled",
+    "OTEL_EXPORTER_OTLP_HEADERS when hosted tracing is enabled"
+  ],
+  "provider_owned_values": [
+    "APP_ENV",
+    "APP_DEBUG",
+    "APP_URL",
+    "APP_KEY",
+    "PORT",
+    "DATABASE_URL",
+    "REDIS_URL"
+  ],
+  "still_required": [
+    "Laravel Cloud account and organization",
+    "Chosen private GitHub repository and connection permission",
+    "Deployment region",
+    "Approved monthly budget and reviewed resource costs",
+    "Attached database and cache",
+    "Reviewed configuration and actual resources within the authorized budget"
+  ],
+  "resource_purchases_performed": false,
+  "public_deployment_performed": false,
+  "notes": [
+    "The standalone HTML interface does not require an npm build.",
+    "Use Cloud's environment-specific generated APP_KEY; do not upload a development .env.",
+    "This plan uses a Redis worker. A Cloud managed queue additionally requires the sqs framework feature.",
+    "Pool limit 2 is per web/worker process; check their aggregate against the selected database budget."
+  ],
+  "references": [
+    "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+    "https://laravel.com/cloud/docs/health-checks",
+    "https://laravel.com/cloud/docs/workers"
+  ]
+}
